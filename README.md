@@ -1,27 +1,27 @@
 # JiLu
 
-基于 [OpenTracks](https://codeberg.org/OpenTracksApp/OpenTracks) v4.22.0（Apache-2.0）的运动轨迹记录应用。
+自研的 Android 运动轨迹记录应用（Jetpack Compose）。
 
 ## 功能
 
-- 记录 GPS 轨迹，支持蓝牙心率 / 踏频 / 功率传感器、语音播报、标记点
-- 轨迹详情右上角地图图标可打开高德地图查看轨迹（起终点标记、自动缩放）
-  - 首次使用需填写高德地图 Key，弹窗内可一键复制包名与 SHA-1
-  - 也可在地图页右下角“地图 Key”按钮随时修改
-- 轨迹详情新增“速度里程”页：拖动滑条选择速度区间（或“≥ X km/h”），查看该区间内的里程与占比
-- 自动检查 GitHub Releases 更新：启动后自动检查，发现新版本后下载并调用系统安装器安装
-  - 无“安装未知应用”权限时会跳转授权页，返回后自动继续安装
-  - 也可在轨迹列表右上角菜单手动“检查更新”
+- 后台持续记录 GPS 轨迹（前台服务 + 唤醒锁），支持暂停/继续
+- 首页实时显示距离、时长、速度、步数、电量；内嵌高德地图显示当前轨迹（非全屏，可拖动缩放）
+- 静止时速度自动归零，过滤 GPS 漂移；只累计有效位移，保证距离准确
+- 轨迹结束后可查看历史记录：
+  - 轨迹详情页内嵌地图查看完整路线
+  - “速度里程”卡片拖动双滑条，查看任意速度区间（或不低于某速度）的里程与占比
+- 首次使用地图需填写高德地图 Key，弹窗内可一键复制包名与 SHA-1；可随时在右上角“地图 Key”修改
+- 自动检查 GitHub Release 更新：下载后调用系统安装器，无权限时跳转授权页，返回自动续装
 
 ## 构建
 
 ```bash
-./gradlew assembleIrreproducibleRelease
+./gradlew assembleRelease
 ```
 
-APK 输出：`build/outputs/apk/irreproducible/release/`
+APK 输出：`app/build/outputs/apk/release/`
 
 ## 版本
 
-- 当前版本：2.1（versionCode 20100）
-- 包名：`de.dennisguse.opentracks`
+- 当前版本：1.5（versionCode 15000）
+- 包名：`com.mignnlapin.jilu`
